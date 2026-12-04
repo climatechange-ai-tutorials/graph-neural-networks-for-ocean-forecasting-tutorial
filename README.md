@@ -1,27 +1,24 @@
-# [Graph Neural Networks for Ocean Forecasting: Predicting Sea Surface Temperature Anomalies and Marine Heatwave Precursors]
+# Graph Neural Networks for Ocean Forecasting: Predicting Sea Surface Temperature Anomalies and Marine Heatwave Precursors
 
 ![Python](https://img.shields.io/badge/Python-3.13.15-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.11.0-EE4C2C?logo=pytorch&logoColor=white)
-![PyTorch Geometric](https://img.shields.io/badge/PyTorch_Geometric-2.8.1-3C2179)
-![Xarray](https://img.shields.io/badge/Xarray-2025.12.0-336699)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Abstract
 The variability of sea surface temperature is one of the most consequential signals in the climate system: it shapes weather patterns, drives ENSO, and produces marine heatwaves (MHWs), prolonged extreme warm events that devastate marine ecosystems and the industries that depend on them.
 
-Most deep learning approaches to SST forecasting treat the ocean as an image and apply convolutional architectures. But the ocean is not an image: distant regions are physically and statistically coupled through teleconnections: an anomaly in the equatorial Pacific is linked to conditions off Australia, in the Indian Ocean, and beyond. A graph structure can allow to incorporate those long-range dependencies directly into the model.
+Most deep learning approaches to SST forecasting treat the ocean as an image and apply convolutional architectures. But the ocean is not an image: distant regions are physically and statistically coupled through teleconnections: an anomaly in the equatorial Pacific is linked to conditions off Australia, in the Indian Ocean, and beyond. A graph structure allows us to incorporate those long-range dependencies directly into the model.
 
-In this tutorial we build that idea end-to-end: convert a global gridded SST product into a graph whose edges encode teleconnections, train a GraphSAGE model for 1-month-ahead global SSTA forecasts, evaluate it against persistence and climatology baselines, map where the GNN adds skill (including known MHW hotspots), and extend forecasts to longer leads recursively. Throughout, we work with the paper's published artifacts: archived forecasts, model checkpoints, and code. Thefore users can compare everything they build against the published results
-### Authors:
+In this tutorial we build that idea end-to-end: convert a global gridded SST product into a graph whose edges encode teleconnections, train a GraphSAGE model for 1-month-ahead global SSTA forecasts, evaluate it against persistence and climatology baselines, map where the GNN adds skill (including known MHW hotspots), and extend forecasts to longer leads recursively. Throughout, we work with the paper's published artifacts: archived forecasts, model checkpoints, and code. Therefore, users can compare their results against the published forecasts.
+### Authors
 
-Provide a bulleted list of all author names, affiliations, and contact links.
-- **[author 1 fullname]**, [Affiliation/Institution] , [contact email]
-- **[author 2 fullname]**, [Affiliation/Institution] , [contact email]
+- Varvara Vetrova — Australian Catholic University
+- Ding Ning — University of Canterbury
+- Karin R. Bryan — University of Auckland (affiliation as listed in the accepted submission)
+- Yun Sing Koh — University of Auckland
 
-> Reminder for Round II reviews please keep all tutorial materials anonymized to support the double-blind review process.
+Accepted for poster presentation at the NeurIPS 2026 Climate Change AI workshop, *Tackling Climate Change with Machine Learning* (Tutorials Track, submission 3).
 
-Originally presented at the [insert CCAI event or workshop full name with the year].
 ## Learning Objectives
 After completing this tutorial, participants should be able to:
 1. **Explain why graphs suit ocean data:** what teleconnections are, and why correlation-based edges capture structure that local convolution cannot.
@@ -51,8 +48,7 @@ No prior experience with graph neural networks (GNNs) is required.
 ### Tutorial walkthrough video
 
  
-➡️ [**Video URL**](url)
-**Duration:** [XX minutes]
+The long-form walkthrough video will be linked here once it is recorded.
 
 
 ---
@@ -70,26 +66,15 @@ No prior experience with graph neural networks (GNNs) is required.
 
 ## Software Requirements
 
-**Primary language:** Python
-
-**Language version:** Python 3.13.15
-
-### Major Packages
-
-- PyTorch 2.11.0
-- PyTorch Geometric 2.8.1
-- Xarray 2025.12.0
-
-
-See `requirements.txt` for the complete environment.
+The documented October 2026 Colab run used Python 3.13.15 and an NVIDIA T4 GPU. The notebook uses PyTorch, PyTorch Geometric, xarray, NumPy, pandas, matplotlib, netCDF4, tqdm and CodeCarbon. See [requirements.txt](requirements.txt) for supported dependency ranges. Colab supplies a CUDA-compatible PyTorch build; the setup cell installs additional dependencies and reports the actual installed versions. Exact versions should be recorded from a fresh camera-ready test rather than inferred from the historical environment.
 
 ---
 
 ## Access this tutorial
 
-We recommend running this tutorial in Google Colab to access GPU acceleration and manage dependencies. The notebook should be tested in a fresh Colab environment before relying on this option.
+We recommend running this tutorial in Google Colab to access GPU acceleration and manage dependencies. A T4 GPU is recommended for training; the pretrained-checkpoint option avoids retraining on CPU.
 
-<a target="_blank" href="https://colab.research.google.com/github/vetrovav/marine-heatwave-forecasting-tutorial/blob/main/notebook/gnn_sst_forecasting_tutorial_fixed.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/vetrovav/marine-heatwave-forecasting-tutorial/blob/camera-ready-round-2/notebook/gnn_sst_forecasting_tutorial_fixed.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/>
 </a>
 
@@ -97,9 +82,9 @@ Alternatively, clone this repository and run the notebook locally using JupyterL
 
 ➡️ [Graph Neural Networks for Ocean Forecasting — tutorial notebook](notebook/gnn_sst_forecasting_tutorial_fixed.ipynb)
 
-**Estimated time to execute end-to-end:** To be determined after testing.
+**Estimated time to execute end-to-end:** Approximately 3 minutes of measured computation on a Colab T4 in the previous run (161.2 s); allow additional time for downloads, environment setup, and exercises. CPU training may take substantially longer.
 
-**Last successfully tested:** To be confirmed after a complete run.
+**Last documented successful execution:** 16 October 2026 (historical T4 run, recorded in [emissions.csv](emissions-reporting/emissions.csv)). A fresh end-to-end test of the camera-ready revision is pending.
 
 ### Model Information
 
@@ -110,15 +95,13 @@ For the model's architecture, intended use, evaluation, and limitations, see:
 ➡️ [Model card](model-card/model_card.md)
 
 ### Dataset Information
-This submission does not use a dataset.
 
-### Sustainbility/Carbon Emissions
-Carbon emissions associated with the computational experiments were measured using [CodeCarbon or emissions tracking tool of choice].
- 
-For more details, go to:
+- **NOAA ERSSTv5:** global monthly SST on a 2° × 2° grid, downloaded from [NOAA PSL](https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html). The tutorial uses data from 1950 onward between 64°S and 62°N, with anomalies computed relative to the training-only 1980–2009 monthly climatology. Land and missing-value cells are excluded and every second longitude is sampled.
+- **Published ERA5 research artifacts:** archived forecasts, observations and checkpoints ([Zenodo 10702459](https://doi.org/10.5281/zenodo.10702459)), graph converter ([10702598](https://doi.org/10.5281/zenodo.10702598)), and model code ([10702592](https://doi.org/10.5281/zenodo.10702592)). The notebook uses archived forecasts for comparison and documents the other artifacts for reproduction. No new observational dataset is released.
 
- 
-➡️ `emissions-reporting/CARBON_EMISSIONS.md`
+### Sustainability / Carbon Emissions
+
+CodeCarbon 3.3.1 estimated 2.15 Wh and 1.01 g CO₂e for one previous 161.2-second execution on a Colab T4 (16 October 2026). These are hardware- and location-dependent estimates, not measurements of the revised notebook. See the [emissions report](emissions-reporting/CARBON_EMISSIONS.md) and [recorded CSV](emissions-reporting/emissions.csv). The revised notebook includes optional run-level emissions tracking; using the pretrained checkpoint can reduce repeated computation.
 
 
 ---
@@ -138,7 +121,16 @@ Usage of this tutorial is subject to the MIT License.
 ## Cite
 
 ### Plain Text
-[Insert plain text citation of accepted submission here.]
+Vetrova, V., Ning, D., Bryan, K. R., & Koh, Y. S. (2026). Graph Neural Networks for Ocean Forecasting: Predicting Sea Surface Temperature Anomalies and Marine Heatwave Precursors. NeurIPS 2026 Workshop on Tackling Climate Change with Machine Learning, Tutorials Track (accepted).
 
 ### BibTeX
-[Insert BibTex citation of accepted submission here.]
+```bibtex
+@misc{vetrova2026ocean,
+  author = {Vetrova, Varvara and Ning, Ding and Bryan, Karin R. and Koh, Yun Sing},
+  title = {Graph Neural Networks for Ocean Forecasting: Predicting Sea Surface Temperature Anomalies and Marine Heatwave Precursors},
+  year = {2026},
+  note = {Accepted at the NeurIPS Workshop on Tackling Climate Change with Machine Learning, Tutorials Track}
+}
+```
+
+Underlying research: Ning et al. (2024), *Earth and Space Science*, https://doi.org/10.1029/2023EA003455.
