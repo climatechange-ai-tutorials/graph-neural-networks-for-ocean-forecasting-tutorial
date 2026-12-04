@@ -1,14 +1,16 @@
-# Requirements for "Graph Neural Networks for Ocean Forecasting" tutorial
-# Tested with Python >= 3.11. On Google Colab, torch/numpy/pandas/matplotlib
-# are preinstalled; the notebook's first cell installs the remainder via pip.
+# Reference Google Colab environment observed 4 December 2026 (Python 3.13.16).
+# Imports and version reporting succeeded on CUDA; full revised run pending.
+# Colab: keep the preinstalled CUDA-compatible torch; the notebook pins
+# all other direct dependencies and checks the installed environment.
+# Local installations: obtain the matching PyTorch CUDA build from the
+# appropriate official PyTorch package index (or adapt to your hardware).
 
-numpy>=2.0,<3
-pandas>=2.2
-xarray>=2024.6
-netCDF4>=1.7
-matplotlib>=3.9
-torch>=2.4
-torch_geometric>=2.6
-
-tqdm>=4.66
+numpy==2.4.6
+pandas==2.2.3
+xarray==2025.12.0
+matplotlib==3.10.0
+torch==2.14.1+cu130
+torch_geometric==2.8.1
+netCDF4==1.7.5.1.post1
+tqdm==4.67.3
 codecarbon==3.3.1
