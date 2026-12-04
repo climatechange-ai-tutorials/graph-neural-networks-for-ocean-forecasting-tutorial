@@ -1,6 +1,9 @@
 # Graph Neural Networks for Ocean Forecasting: Predicting Sea Surface Temperature Anomalies and Marine Heatwave Precursors
 
-![Python](https://img.shields.io/badge/Python-3.13.15-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13.16-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.14.1%2Bcu130-EE4C2C?logo=pytorch&logoColor=white)
+![PyTorch Geometric](https://img.shields.io/badge/PyTorch_Geometric-2.8.1-3C2179)
+![Xarray](https://img.shields.io/badge/Xarray-2025.12.0-336699)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -66,7 +69,24 @@ The long-form walkthrough video will be linked here once it is recorded.
 
 ## Software Requirements
 
-The documented October 2026 Colab run used Python 3.13.15 and an NVIDIA T4 GPU. The notebook uses PyTorch, PyTorch Geometric, xarray, NumPy, pandas, matplotlib, netCDF4, tqdm and CodeCarbon. See [requirements.txt](requirements.txt) for supported dependency ranges. Colab supplies a CUDA-compatible PyTorch build; the setup cell installs additional dependencies and reports the actual installed versions. Exact versions should be recorded from a fresh camera-ready test rather than inferred from the historical environment.
+The reference Colab environment observed on 4 December 2026 successfully completed imports and version reporting on CUDA. Direct dependencies are pinned in [requirements.txt](requirements.txt).
+
+| Software | Reference version |
+|---|---|
+| Python | 3.13.16 |
+| NumPy | 2.4.6 |
+| pandas | 2.2.3 |
+| xarray | 2025.12.0 |
+| Matplotlib | 3.10.0 |
+| PyTorch | 2.14.1+cu130 |
+| PyTorch Geometric | 2.8.1 |
+| netCDF4 | 1.7.5.1.post1 |
+| tqdm | 4.67.3 |
+| CodeCarbon | 3.3.1 |
+
+The notebook installation cell pins the same non-PyTorch packages. On Colab, retain the platform-provided CUDA-compatible PyTorch build; the notebook reports the installed version and flags deviations from the reference environment. For local installations, obtain a PyTorch build appropriate for your hardware from the official PyTorch package index. A different build or runtime should be revalidated.
+
+The complete camera-ready notebook has not yet been validated end-to-end in this reference environment. The previous successful October run used Python 3.13.15 and a T4 GPU.
 
 ---
 
