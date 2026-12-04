@@ -86,7 +86,7 @@ The reference Colab environment observed on 4 December 2026 successfully complet
 
 The notebook installation cell pins the same non-PyTorch packages. On Colab, retain the platform-provided CUDA-compatible PyTorch build; the notebook reports the installed version and flags deviations from the reference environment. For local installations, obtain a PyTorch build appropriate for your hardware from the official PyTorch package index. A different build or runtime should be revalidated.
 
-The complete camera-ready notebook has not yet been validated end-to-end in this reference environment. The previous successful October run used Python 3.13.15 and a T4 GPU.
+The author successfully executed the revised notebook on 4 December 2026; the December CodeCarbon records document three completed tracking intervals on a T4 GPU.
 
 ---
 
@@ -102,9 +102,9 @@ Alternatively, clone this repository and run the notebook locally using JupyterL
 
 ➡️ [Graph Neural Networks for Ocean Forecasting — tutorial notebook](notebook/gnn_sst_forecasting_tutorial_fixed.ipynb)
 
-**Estimated time to execute end-to-end:** Approximately 3 minutes of measured computation on a Colab T4 in the previous run (161.2 s); allow additional time for downloads, environment setup, and exercises. CPU training may take substantially longer.
+**Estimated time to execute end-to-end:** Allow a few minutes for computation on a Colab T4 plus variable setup/download time and exercises. The three December tracking intervals lasted 94–106 seconds (mean 98.37 s); these exclude dependency installation and imports. CPU training may take substantially longer.
 
-**Last documented successful execution:** 16 October 2026 (historical T4 run, recorded in [emissions.csv](emissions-reporting/emissions.csv)). A fresh end-to-end test of the camera-ready revision is pending.
+**Last successfully tested:** 4 December 2026 (author-reported successful Colab execution; see [December tracking CSV](emissions-reporting/emissions-2026-12-04.csv)).
 
 ### Model Information
 
@@ -121,7 +121,7 @@ For the model's architecture, intended use, evaluation, and limitations, see:
 
 ### Sustainability / Carbon Emissions
 
-CodeCarbon 3.3.1 estimated 2.15 Wh and 1.01 g CO₂e for one previous 161.2-second execution on a Colab T4 (16 October 2026). These are hardware- and location-dependent estimates, not measurements of the revised notebook. See the [emissions report](emissions-reporting/CARBON_EMISSIONS.md) and [recorded CSV](emissions-reporting/emissions.csv). The revised notebook includes optional run-level emissions tracking; using the pretrained checkpoint can reduce repeated computation.
+CodeCarbon 3.3.1 is integrated into the notebook. On 4 December 2026, three tracking intervals on a Colab T4 averaged 1.923 Wh and 0.515 g CO₂e over 98.37 seconds; the latest recorded estimate was 0.519 g CO₂e. These are hardware- and location-dependent operational estimates covering the instrumented interval, not full notebook wall-clock time. See the [emissions report](emissions-reporting/CARBON_EMISSIONS.md), [December CSV](emissions-reporting/emissions-2026-12-04.csv) and [historical October CSV](emissions-reporting/emissions.csv). The pretrained checkpoint can reduce repeated computation.
 
 
 ---
