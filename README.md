@@ -14,7 +14,7 @@ In this tutorial we build that idea end-to-end: convert a global gridded SST pro
 
 - Varvara Vetrova — Australian Catholic University
 - Ding Ning — University of Canterbury
-- Karin R. Bryan — University of Auckland (affiliation as listed in the accepted submission)
+- Karin R. Bryan — University of Auckland
 - Yun Sing Koh — University of Auckland
 
 Accepted for poster presentation at the NeurIPS 2026 Climate Change AI workshop, *Tackling Climate Change with Machine Learning* (Tutorials Track, submission 3).
