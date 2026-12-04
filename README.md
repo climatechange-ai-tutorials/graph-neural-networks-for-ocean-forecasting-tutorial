@@ -94,7 +94,7 @@ The author successfully executed the revised notebook on 4 December 2026; the De
 
 We recommend running this tutorial in Google Colab to access GPU acceleration and manage dependencies. A T4 GPU is recommended for training; the pretrained-checkpoint option avoids retraining on CPU.
 
-<a target="_blank" href="https://colab.research.google.com/github/vetrovav/marine-heatwave-forecasting-tutorial/blob/camera-ready-round-2/notebook/gnn_sst_forecasting_tutorial_fixed.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/climatechange-ai-tutorials/graph-neural-networks-for-ocean-forecasting-tutorial/blob/main/notebook/gnn_sst_forecasting_tutorial_fixed.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/>
 </a>
 
