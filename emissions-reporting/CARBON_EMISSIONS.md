@@ -1,5 +1,24 @@
 # Carbon Emissions and Computational Sustainability
 
+## Camera-ready validation — 4 December 2026
+
+The revised notebook now includes CodeCarbon 3.3.1 instrumentation. The author reports successful end-to-end execution on 4 December 2026. The uploaded [December CSV](emissions-2026-12-04.csv) contains three completed tracking records. The historical October report below and its original [CSV](emissions.csv) are retained unchanged for transparency.
+
+| Tracked run | Duration (s) | Energy (Wh) | Estimated emissions (g CO2e) |
+|---|---:|---:|---:|
+| 1 | 106.36 | 1.890 | 0.506 |
+| 2 | 94.24 | 1.940 | 0.519 |
+| 3 (latest) | 94.51 | 1.940 | 0.519 |
+| Mean | 98.37 | 1.923 | 0.515 |
+
+Environment: Python 3.13.16, CodeCarbon 3.3.1, one NVIDIA Tesla T4, two Intel Xeon vCPUs, approximately 12.67 GB RAM. CodeCarbon detected Groningen, Netherlands; this is an inferred location rather than a verified cloud region. Tracking mode: machine. The latest record reports 0.0019396015731242726 kWh and 0.0005190800522026642 kg CO2e.
+
+The revised instrumentation starts after dependency installation and imports and stops after recursive forecast evaluation. Reported durations cover this tracking interval, not complete wall-clock notebook time including installation, exercises or setup. The CSV does not distinguish training-from-scratch from checkpoint mode, cached downloads, or whether every intermediate cell was executed for each record. Differences from October should not be interpreted as a controlled efficiency improvement. These are estimated operational emissions, not measured lifecycle emissions. A recorded zero water value does not establish zero water consumption.
+
+---
+
+## Historical October 2026 report
+
 ---
 
 ## 1. Computation included
