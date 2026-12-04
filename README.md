@@ -51,7 +51,7 @@ No prior experience with graph neural networks (GNNs) is required.
 ### Tutorial walkthrough video
 
  
-The long-form walkthrough video will be linked here once it is recorded.
+➡️ [**Watch the tutorial walkthrough**](https://drive.google.com/file/d/1G1X0U2cEMx3QxkPHnzP_3TW3xoawHZe3/view)
 
 
 ---
